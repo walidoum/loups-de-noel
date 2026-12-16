@@ -1,0 +1,86 @@
+{
+ "role": {
+  "text": "Regardez votre téléphone. Et gardez le secret.",
+  "mood": "mystere"
+ },
+ "regles": {
+  "text": "Chaque nuit : un sabotage, une énigme, un vote.",
+  "mood": "epique"
+ },
+ "jauge": {
+  "text": "Voici le compte à rebours de Noël. S'il tombe à zéro, tout est perdu.",
+  "mood": "epique"
+ },
+ "debat": {
+  "text": "Habitants, parlez ! Qui a saboté l'entrepôt ?",
+  "mood": "colere"
+ },
+ "vote": {
+  "text": "C'est l'heure du vote. Choisissez bien.",
+  "mood": "epique"
+ },
+ "egalite": {
+  "text": "Égalité ! Second tour !",
+  "mood": "surpris"
+ },
+ "verdict": {
+  "text": "Le village a décidé…",
+  "mood": "mystere"
+ },
+ "loup": {
+  "text": "Oui ! C'était un loup !",
+  "mood": "joie"
+ },
+ "innocent": {
+  "text": "C'était… un innocent. Qu'avons-nous fait ?",
+  "mood": "triste"
+ },
+ "traitre": {
+  "text": "C'était… le traître !",
+  "mood": "surpris"
+ },
+ "voyante": {
+  "text": "C'était… notre voyante. Quel malheur !",
+  "mood": "triste"
+ },
+ "personne": {
+  "text": "Personne ne quitte le village ce soir.",
+  "mood": "mystere"
+ },
+ "outil": {
+  "text": "Excellent ! Voilà du vrai Lean !",
+  "mood": "joie"
+ },
+ "rate": {
+  "text": "Aïe… Ce n'était pas ça.",
+  "mood": "triste"
+ },
+ "j70": {
+  "text": "Attention ! Les retards commencent.",
+  "mood": "surpris"
+ },
+ "j40": {
+  "text": "Mon entrepôt est sens dessus dessous !",
+  "mood": "panique"
+ },
+ "j20": {
+  "text": "Je commence à perdre espoir…",
+  "mood": "triste"
+ },
+ "j0": {
+  "text": "Tout s'écroule !",
+  "mood": "colere"
+ },
+ "meute": {
+  "text": "La meute est tombée ! Mais ses sabotages sont toujours là.",
+  "mood": "joie"
+ },
+ "masques": {
+  "text": "Tombez les masques !",
+  "mood": "epique"
+ },
+ "podium": {
+  "text": "Et voici mes meilleurs enquêteurs !",
+  "mood": "joie"
+ }
+}

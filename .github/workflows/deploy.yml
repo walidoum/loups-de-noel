@@ -1,0 +1,29 @@
+name: Publier le jeu
+on:
+  push: { branches: [main] }
+  workflow_dispatch:
+permissions: { contents: read, pages: write, id-token: write }
+concurrency: { group: pages, cancel-in-progress: true }
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: '${{ steps.page.outputs.page_url }}' }
+    env:
+      VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+      VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci --ignore-scripts
+      - name: Vérifier la configuration
+        run: |
+          if [ -z "$VITE_SUPABASE_URL" ] || [ -z "$VITE_SUPABASE_ANON_KEY" ]; then echo "::error::Variables VITE_SUPABASE_URL et VITE_SUPABASE_ANON_KEY manquantes (README, étape 3)"; exit 1; fi
+          case "$VITE_SUPABASE_ANON_KEY" in sb_secret_*) echo "::error::Clé SECRÈTE détectée. Utilisez la clé publishable."; exit 1;; esac
+      - run: npm test
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: dist }
+      - id: page
+        uses: actions/deploy-pages@v4

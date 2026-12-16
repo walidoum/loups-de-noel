@@ -1,0 +1,108 @@
+{
+ "intro": {
+  "title": "Le village de Noël",
+  "lines": [
+   "Bienvenue au village de Noël !",
+   "Ici, mes lutins préparent un million de cadeaux !",
+   "Mais cette nuit… des loups se sont glissés parmi vous.",
+   "Ils portent des bonnets ! Ils sourient ! Et ils sabotent mon entrepôt !",
+   "Trouvez les gaspillages. Démasquez les loups.",
+   "Sinon… il n'y aura pas de Noël."
+  ]
+ },
+ "nuit": {
+  "title": "Les loups se réveillent",
+  "lines": [
+   "Le village s'endort…",
+   "Les loups… se réveillent."
+  ]
+ },
+ "cristal": {
+  "title": "La boule de cristal",
+  "lines": [
+   "La boule de cristal commence à briller…",
+   "Les secrets d'un habitant vont être révélés."
+  ]
+ },
+ "n1": {
+  "title": "Le lutin aux jambes épuisées",
+  "lines": [
+   "Cette nuit, Speedy n'a plus de jambes !",
+   "Le jouet numéro un ? Tout au fond !",
+   "Le ruban ? À l'autre bout !",
+   "L'étiquette ? Retour au fond !",
+   "J'ai doublé un renne. Trois fois.",
+   "Et les loups… ont déplacé les étagères."
+  ]
+ },
+ "n2": {
+  "title": "Le cimetière des palettes",
+  "lines": [
+   "Bienvenue… au cimetière des palettes.",
+   "Ici, huit mille yoyos. Personne ne les a commandés !",
+   "On continue ! On produit, on produit !",
+   "Mais… pour qui ?",
+   "Aucune idée !",
+   "Un loup a laissé la machine allumée… toute l'année."
+  ]
+ },
+ "traitre": {
+  "title": "Le Conseil est compromis",
+  "lines": [
+   "Habitants du village… j'ai découvert quelque chose de terrible.",
+   "Quelqu'un parmi vous manipule les informations de notre entrepôt depuis le début.",
+   "Nous ne pouvons plus faire confiance à tout le monde."
+  ]
+ },
+ "n3": {
+  "title": "Les camions fantômes",
+  "lines": [
+   "Minuit. Les camions fantômes arrivent…",
+   "Celui-là attend depuis trois heures !",
+   "Celui-ci part… avec un seul cadeau !",
+   "Et lui, il a fait le tour du pôle, pour revenir ici !",
+   "Hier, quatre-vingt-dix départs. Ce soir, zéro !",
+   "Un loup… a mélangé le planning."
+  ]
+ },
+ "n4a": {
+  "title": "Le Grand Contrôle",
+  "lines": [
+   "Dernière nuit. Et enfin… une merveille !",
+   "Cet ourson est parfait.",
+   "Un tampon ! Deux tampons ! Trois tampons !",
+   "On le brosse. On le pèse. On le rebrosse !",
+   "Et sept rubans, cachés sous le papier !",
+   "Bravo… Mais pourquoi le traîneau est-il vide ?"
+  ]
+ },
+ "n4b": {
+  "title": "L'atelier des miracles",
+  "lines": [
+   "Dernière nuit. Voici mes héros !",
+   "Trois cents jouets réparés, cette nuit !",
+   "Record battu !",
+   "Une roue manque ? On la recolle !",
+   "Encore un carton de robots cassés !",
+   "Parfait ! Encore plus de gloire !",
+   "Tiens… cette machine, derrière, fait un drôle de bruit."
+  ]
+ },
+ "fin-village": {
+  "title": "Noël est sauvé",
+  "lines": [
+   "Grâce à vous…",
+   "les cadeaux partiront à temps !",
+   "Noël est sauvé !"
+  ]
+ },
+ "fin-loups": {
+  "title": "Noël est compromis",
+  "lines": [
+   "C'est une catastrophe…",
+   "Ha ha ha ! La nuit est à nous !",
+   "Les loups ont gagné.",
+   "Noël est compromis !"
+  ]
+ }
+}

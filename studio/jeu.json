@@ -1,0 +1,75 @@
+{
+ "intro": [
+  "santa:fier",
+  "santa:fier",
+  "santa:mystere",
+  "santa:colere",
+  "santa:epique",
+  "santa:triste"
+ ],
+ "nuit": [
+  "santa:mystere",
+  "santa:sournois"
+ ],
+ "cristal": [
+  "conteuse:mystere",
+  "conteuse:mystere"
+ ],
+ "n1": [
+  "santa:surpris",
+  "speedy:panique",
+  "speedy:panique",
+  "speedy:colere",
+  "speedy:epuise",
+  "santa:sournois"
+ ],
+ "n2": [
+  "santa:mystere",
+  "mere:surpris",
+  "speedy:joie",
+  "mere:surpris",
+  "speedy:fier",
+  "santa:sournois"
+ ],
+ "traitre": [
+  "santa:mystere",
+  "santa:colere",
+  "santa:mystere"
+ ],
+ "n3": [
+  "santa:mystere",
+  "zoe:colere",
+  "speedy:surpris",
+  "zoe:panique",
+  "santa:colere",
+  "santa:sournois"
+ ],
+ "n4a": [
+  "santa:joie",
+  "zoe:fier",
+  "speedy:fier",
+  "zoe:joie",
+  "mere:fier",
+  "santa:mystere"
+ ],
+ "n4b": [
+  "santa:joie",
+  "zoe:fier",
+  "speedy:joie",
+  "zoe:joie",
+  "mere:surpris",
+  "speedy:fier",
+  "santa:mystere"
+ ],
+ "fin-village": [
+  "santa:joie",
+  "santa:joie",
+  "santa:epique"
+ ],
+ "fin-loups": [
+  "santa:triste",
+  "loup:sournois",
+  "santa:triste",
+  "santa:colere"
+ ]
+}
