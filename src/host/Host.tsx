@@ -9,6 +9,7 @@ import { mediaTitle, mediaUrl } from '../content/media'
 import type { Step, Variant } from '../content/types'
 import { LEVELS, Logo, Snow, levelOf, stateArt } from '../ui/kit'
 import { Screen } from './Screens'
+import { addBots, stopBots } from './bots'
 
 type Pick = Variant | '?'
 interface Saved extends HostAuth { variant: Variant; pick: Pick; strict: boolean; startedAt?: number }
@@ -127,7 +128,10 @@ function Party({ auth, keep }: { auth: Saved; keep: (a: Saved | null) => void })
   })
   const full = () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => {})
   const config = async (pick: Pick, strict: boolean) => { const variant = draw(pick); try { hush(); const n = ++seq.current, r = await api.reset(auth, questionsFor(variant), strict); keep({ ...auth, variant, pick, strict, startedAt: undefined }); seen.current = 0; accept(n, r); setPaused(false); lv.current?.notify() } catch (e) { setErr(explain(e)) } }
-  const leave = () => keep(null)
+  const [adding, setAdding] = useState(false)
+  const simulate = async () => { setAdding(true); try { await addBots(auth.code, Math.max(1, 8 - (s?.players.length ?? 0)), s?.players.map(p => p.name) ?? []); void pull() } finally { setAdding(false) } }
+  useEffect(() => () => stopBots(), [])
+  const leave = () => { stopBots(); keep(null) }
 
   if (!s) return <main className="host center">{err ? <><p className="error">{err}</p><button className="ghost" onClick={leave}>Créer une nouvelle partie</button></> : <><i className="spin" /><p>Ouverture du village…</p></>}</main>
   const n = s.players.length
@@ -137,7 +141,7 @@ function Party({ auth, keep }: { auth: Saved; keep: (a: Saved | null) => void })
       <div className="people"><h2>{n === 0 ? 'Le village attend ses habitants…' : `${n} habitant${n > 1 ? 's' : ''} au village`}{n > 0 && n < 6 && <small> (il en faut au moins 6)</small>}</h2><ul>{[...s.players].reverse().map(p => <li key={p.id}>{p.name}<button aria-label={`Retirer ${p.name}`} onClick={() => void api.kick(auth, p.id).then(r => accept(++seq.current, r)).catch(e => setErr(explain(e)))}>×</button></li>)}</ul></div>
       <div className="launch"><div className="opts2"><label>Sabotage de la nuit 4<select value={auth.pick} onChange={e => void config(e.target.value as Pick, auth.strict)}><option value="?">Surprise</option><option value="A">A : le Grand Contrôle</option><option value="B">B : l'atelier des miracles</option></select></label>
         <label className="check"><input type="checkbox" checked={auth.strict} onChange={e => void config(auth.pick, e.target.checked)} />Difficile : éliminer tous les loups</label><label className="check"><input type="checkbox" checked={auto} onChange={e => setAuto(e.target.checked)} />Pilote automatique (10 minutes)</label></div>
-        <div><button className="cta" onClick={start} disabled={n < 6}>Lancer la partie</button><small>{media.done < media.total ? `Vidéos en mémoire : ${media.done} sur ${media.total}` : 'Vidéos prêtes'}</small></div></div>
+        <div><button className="ghost" onClick={() => void simulate()} disabled={adding || n >= 20}>{adding ? 'Arrivée des habitants…' : n < 8 ? `Simuler : compléter à 8 joueurs` : 'Simuler : 1 joueur de plus'}</button><button className="ghost" onClick={() => open(`${url}#/j/${auth.code}`, 'telephone', 'width=400,height=820')}>Ouvrir un téléphone de test</button><button className="cta" onClick={start} disabled={n < 6}>Lancer la partie</button><small>{media.done < media.total ? `Vidéos en mémoire : ${media.done} sur ${media.total}` : 'Vidéos prêtes'}</small></div></div>
       {err && <p className="error">{err}</p>}</section>
     <div className="corner"><button onClick={() => void full()}>Plein écran</button><button onClick={leave}>Quitter cette partie</button></div>
   </main>
